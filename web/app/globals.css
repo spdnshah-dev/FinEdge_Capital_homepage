@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/*
+ * FinEdge Capital brand tokens.
+ * Tailwind v4 reads these to generate utilities, e.g. bg-primary, text-ink,
+ * border-accent, font-heading. Reuse them on every page.
+ */
+@theme {
+  --color-primary: #0f4c5c;
+  --color-primary-dark: #0a3641;
+  --color-primary-light: #e3eef0;
+  --color-accent: #f4a261;
+  --color-accent-light: #fdebdc;
+  --color-canvas: #fafaf7;
+  --color-ink: #1b1f23;
+  --color-muted: #4b5560;
+  --color-line: #e2e4e0;
+
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-ink;
+  }
+
+  /* One clear focus style for everything keyboard-reachable. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Leave room for the sticky header when jumping to #anchors. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
