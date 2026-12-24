@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "index": "node --env-file-if-exists=.env.local scripts/build-index.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
