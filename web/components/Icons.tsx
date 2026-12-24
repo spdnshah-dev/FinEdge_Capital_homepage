@@ -116,3 +116,10 @@ export const ChevronDownIcon = (p: IconProps) => (
     <path d="M6 9l6 6 6-6" />
   </Svg>
 );
+
+export const SendIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 12l16-8-6 16-3-7z" />
+    <path d="M11 13l9-9" />
+  </Svg>
+);
